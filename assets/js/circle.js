@@ -113,7 +113,7 @@
     $('[data-profile-line]').textContent = [crafts(p)[0], p.location].filter(Boolean).join(' · ') || 'Finish your profile';
     var pct = completeness(p);
     $('[data-complete-bar]').style.width = pct + '%';
-    $('[data-complete-note]').textContent = st === 'rejected' ? 'Update your profile, or email operations@buildyourhearth.studio.' :
+    $('[data-complete-note]').textContent = st === 'rejected' ? 'Update your profile, or send us a message at buildyourhearth.studio/contact.html.' :
       pct >= 100 ? 'Your profile is complete.' : 'Your profile is ' + pct + '% complete. Add more so people can find you.';
     // requests
     var box = $('[data-home-requests]');
@@ -249,7 +249,7 @@
     d.status = 'pending'; d.updated_at = new Date().toISOString();
     sb.from('profiles').upsert(d).then(function (r) {
       btn.disabled = false; btn.textContent = 'Save profile';
-      if (r.error) { console.error(r.error); err.textContent = 'That didn’t save. Try again, or email operations@buildyourhearth.studio.'; return; }
+      if (r.error) { console.error(r.error); err.textContent = 'That didn’t save. Try again in a moment, or reach us through buildyourhearth.studio/contact.html.'; return; }
       S.profile = Object.assign({}, S.profile || {}, d); S.dirty = false; headerPill();
       $('[data-save-status]').textContent = 'Saved · in review';
       toast('Saved. Your profile is with our team for review.');

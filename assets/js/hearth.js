@@ -247,7 +247,7 @@
       btn.disabled = true; msg.textContent = 'Subscribing…';
       postJSON(CFG.glowEndpoint, { email: email.value, utm_medium: 'website_form', utm_campaign: form.getAttribute('data-source') || 'the_glow' })
         .then(function () { msg.textContent = 'You’re in. Check your inbox for The Glow.'; form.reset(); })
-        .catch(function () { msg.textContent = 'That didn’t go through. Try again, or email operations@buildyourhearth.studio.'; })
+        .catch(function () { msg.textContent = 'That didn’t go through. Try again in a moment, or reach us through buildyourhearth.studio/contact.html.'; })
         .then(function () { btn.disabled = false; });
     });
   });
@@ -336,7 +336,7 @@
         if (progress) progress.hidden = true;
         if (done) { done.hidden = false; var h = done.querySelector('h3,.h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } }
       }).catch(function (x) {
-        stepErr().textContent = x.message || 'Something went wrong. Try again, or email operations@buildyourhearth.studio.';
+        stepErr().textContent = x.message || 'Something went wrong. Try again in a moment, or reach us through buildyourhearth.studio/contact.html.';
       }).then(function () { if (btn) btn.disabled = false; });
     });
     form.addEventListener('reset', function () { setTimeout(function () { if (progress) progress.hidden = false; show(0); }, 0); });
@@ -410,6 +410,17 @@
           ['All services selected', svc.length > 1 ? svc.join(', ') : ''],
           ['Timeline', d.timeline], ['Budget range', d.budget], ['Submitted from', d.page]
         ])
+      });
+    },
+    contact: function (d) {
+      return airtable(CFG.airtable.inquiry, {
+        'Intake Status': 'New — Unreviewed',
+        'Organization or Company Name': d.organization,
+        'Primary Contact Full Name': d.name,
+        'Email Address': d.email,
+        'Phone Number': d.phone,
+        'Which HEARTH service are you most interested in?': /sponsor/i.test(d.topic || '') ? 'Sponsorships' : 'Other',
+        'Please describe your project in as much detail as you can': describe(d, [['Contact form', d.topic], ['Message', d.message], ['Submitted from', d.page]])
       });
     },
     sponsorship: function (d) {
@@ -521,13 +532,20 @@
     }
   };
 
+  // contact.html?topic=press (etc.) preselects that topic
+  (function () {
+    var m = location.search.match(/[?&]topic=([a-z-]+)/);
+    if (!m) return;
+    var r = document.querySelector('input[name="topic"][data-key="' + m[1] + '"]');
+    if (r) r.checked = true;
+  })();
   document.querySelectorAll('form[data-inquiry]').forEach(function (form) {
     Stepper(form, function (data) {
       data.form = data.form || 'inquiry';
       var route = ROUTES[data.form];
       return route(data).catch(function (x) {
         console.error('[HEARTH] form error', x);
-        throw new Error('We couldn’t send that. Try again, or email operations@buildyourhearth.studio.');
+        throw new Error('We couldn’t send that. Try again in a moment, or reach us through buildyourhearth.studio/contact.html.');
       });
     });
   });

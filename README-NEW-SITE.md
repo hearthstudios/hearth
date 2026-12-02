@@ -223,3 +223,10 @@ The link in the email opens `collab-hub.html?invite=1`, which shows "Welcome to 
 
 - Spoken & Sung is now live-band only and open to artists in NY, NJ, CT and PA. The State dropdown offers only those four states. "Stage Needs" was replaced by **Band** (Bringing my own band / House band / Either) and **Band Details**, and there's a new required **Live Band Confirmed** checkbox. Add those three columns to the Spoken & Sung table.
 - Forms no longer fail outright when an Airtable column name doesn't match. The answer is saved into that record's **Notes** field with a "could not file" note, and the browser console logs the column name. If a record's Notes say "Answers Airtable could not file", fix that column's name in Airtable.
+
+## Contact page, email removed, Time Lock date · December 2, 2026
+
+- **Time Lock** now premieres **January 1, 2027** (homepage video, Links, Media, Programs).
+- **operations@ is off the website.** Menu, footer, form side panels, FAQs and error messages now point to `contact.html`. press@ stays on the Press page only.
+- **contact.html** is a short form (topic, name, email, company, phone, message). It saves to the client intake table (the same one as Work With Us), with "Intake Status" set to New — Unreviewed and the topic and message in the description field. Links like `contact.html?topic=press` preselect a topic. `/contact` also works.
+- **Old pages are now actually redirected.** Netlify skips a redirect when the old file still exists, so the rules now end in `301!` to force them. This also hides this README and the `netlify/` source folder from the public site.

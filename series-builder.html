@@ -479,7 +479,7 @@ function makePreviewStore(){
   const load=t=>{try{return JSON.parse(localStorage.getItem('sbpreview.'+t)||'[]')}catch(e){return mem[t]||[]}};
   const save=(t,rows)=>{mem[t]=rows;try{localStorage.setItem('sbpreview.'+t,JSON.stringify(rows))}catch(e){}};
   const rid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
-  const user={id:'preview-user',email:'preview@buildyourhearth.studio'};
+  const user={id:'preview-user',email:'preview@example.com'};
   const asLead=/[?&]lead=1/.test(location.search);
   function from(t){
     const q={op:'select',vals:null,filters:[],ord:null,one:false};
