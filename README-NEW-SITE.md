@@ -230,3 +230,10 @@ The link in the email opens `collab-hub.html?invite=1`, which shows "Welcome to 
 - **operations@ is off the website.** Menu, footer, form side panels, FAQs and error messages now point to `contact.html`. press@ stays on the Press page only.
 - **contact.html** is a short form (topic, name, email, company, phone, message). It saves to the client intake table (the same one as Work With Us), with "Intake Status" set to New — Unreviewed and the topic and message in the description field. Links like `contact.html?topic=press` preselect a topic. `/contact` also works.
 - **Old pages are now actually redirected.** Netlify skips a redirect when the old file still exists, so the rules now end in `301!` to force them. This also hides this README and the `netlify/` source folder from the public site.
+
+## Link in bio · December 2, 2026
+
+- Removed the sync library button and added "Subscribe on YouTube" (opens the channel with the subscribe prompt).
+- **Weekly opportunities** and the **trailer** are set in one file: `assets/js/links-data.js`. Edit it and upload just that file.
+  - Opportunities list under "This week's opportunities", soonest deadline first. Each one hides itself the day after its deadline. When all have expired, the box shows only the link to The Glow.
+  - Paste the trailer's YouTube link into `trailer: ''`. It replaces the Time Lock card with a tap-to-play player. Until the tap, the video doesn't load, so the page stays fast.

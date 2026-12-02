@@ -679,3 +679,22 @@ select.input option{background:#1d1a18;color:#F4ECE0}
 .ss-kinds{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.4vw,64px);line-height:1.12;letter-spacing:-.03em;padding-top:28px;border-top:1px solid var(--line-strong)}
 .ss-kinds span:nth-child(even){color:var(--text-3)}
 .crew-kinds{font-size:clamp(26px,2.8vw,40px);line-height:1.25}
+
+/* Link in bio: trailer + weekly opportunities */
+.links-page .trailer{width:100%;display:flex;flex-direction:column;gap:6px;text-align:left}
+.links-page .trailer .frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin-bottom:8px}
+.links-page .trailer button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.links-page .trailer button img{width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
+.links-page .trailer .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:999px;background:var(--bone);color:#141211;display:flex;align-items:center;justify-content:center}
+.links-page .trailer button:focus-visible{outline:2px solid var(--ember);outline-offset:-2px}
+.links-page .trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.links-page .opps{width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:4px}
+.links-page .opps h2{margin:0;color:var(--ember)}
+.links-page .opps-issue{font-size:13px;color:var(--text-3);margin-bottom:6px}
+.links-page .opp{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.links-page .opp-t{font-family:var(--serif);font-size:20px;letter-spacing:-.01em;color:var(--text)}
+.links-page .opp-d{font-size:14px;line-height:1.5;color:var(--text-2)}
+.links-page .opp-k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);margin-top:2px}
+.links-page .opp:hover .opp-t{color:var(--ember)}
+.links-page .opps .caps-link{padding-top:12px;border-top:1px solid var(--line)}
+.links-page .opps.empty .opps-list,.links-page .opps.empty .opps-issue{display:none}
