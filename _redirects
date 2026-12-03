@@ -16,6 +16,8 @@
 /prog-showcases.html           /programs.html                   301!
 /evt-*                         /events.html                     301!
 /schedule.html                 /events.html                     301!
+/game-night.html               /field-day.html                  301!
+/game-night                    /field-day.html                  301!
 /newsletter.html               /the-glow.html                   301!
 /blog-founding-story.html      /founding-story.html             301!
 /thankyou.html                 /thank-you.html                  301!
@@ -41,6 +43,7 @@
 
 # ---- Clean URLs ----
 /contact                       /contact.html                    200
+/field-day                     /field-day.html                  200
 /circle                        /the-circle.html                 200
 /join                          /join.html                       200
 /glow                          /the-glow.html                   200

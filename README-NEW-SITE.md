@@ -237,3 +237,9 @@ The link in the email opens `collab-hub.html?invite=1`, which shows "Welcome to 
 - **Weekly opportunities** and the **trailer** are set in one file: `assets/js/links-data.js`. Edit it and upload just that file.
   - Opportunities list under "This week's opportunities", soonest deadline first. Each one hides itself the day after its deadline. When all have expired, the box shows only the link to The Glow.
   - Paste the trailer's YouTube link into `trailer: ''`. It replaces the Time Lock card with a tap-to-play player. Until the tap, the video doesn't load, so the page stays fast.
+
+## Field Day recap, Luma removed · December 3, 2026
+
+- **field-day.html** is the recap of Field Day (September 20, 2026, Marcus Garvey Park, Harlem): write-up, impact report (30 community members, 5 movie-themed games plus a tug-of-war finale), and the games list. `/game-night` and `game-night.html` now redirect there.
+- **events.html** no longer shows the Luma calendar or any Luma buttons. "Upcoming" points to The Glow, and "Past events" shows Field Day. The Luma settings stay in `config.js` in case you bring the calendar back.
+- The link in bio's events button now reads "Field Day recap".
