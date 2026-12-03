@@ -243,3 +243,9 @@ The link in the email opens `collab-hub.html?invite=1`, which shows "Welcome to 
 - **field-day.html** is the recap of Field Day (September 20, 2026, Marcus Garvey Park, Harlem): write-up, impact report (30 community members, 5 movie-themed games plus a tug-of-war finale), and the games list. `/game-night` and `game-night.html` now redirect there.
 - **events.html** no longer shows the Luma calendar or any Luma buttons. "Upcoming" points to The Glow, and "Past events" shows Field Day. The Luma settings stay in `config.js` in case you bring the calendar back.
 - The link in bio's events button now reads "Field Day recap".
+
+## The Glow archive moves to MailerLite · December 3, 2026
+
+- The footer's "The Glow archive" link on every page now goes to the MailerLite archive: https://hearth-studios-hfn8fk.subscribepage.io
+- On `the-glow.html`, the issue list is titled "Earlier issues" (Issues 1–8, still on Beehiiv), with links to both the new archive and the original Beehiiv archive.
+- Spotlight photos on `the-glow.html` and `community.html` still load from Beehiiv's servers. Move them into `assets/img/` before closing the Beehiiv account.
