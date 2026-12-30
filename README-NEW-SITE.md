@@ -249,3 +249,13 @@ The link in the email opens `collab-hub.html?invite=1`, which shows "Welcome to 
 - The footer's "The Glow archive" link on every page now goes to the MailerLite archive: https://hearth-studios-hfn8fk.subscribepage.io
 - On `the-glow.html`, the issue list is titled "Earlier issues" (Issues 1–8, still on Beehiiv), with links to both the new archive and the original Beehiiv archive.
 - Spotlight photos on `the-glow.html` and `community.html` still load from Beehiiv's servers. Move them into `assets/img/` before closing the Beehiiv account.
+
+## Privacy Policy and Cookie settings · December 30, 2026
+
+- **privacy.html** (also `/privacy`) is the Privacy Policy for HEARTH Studios LLC, written from what the site actually collects. Every footer links to it, along with "Cookie settings".
+- **Cookie settings** live in `assets/js/consent.js`. Nothing optional loads yet.
+  - To turn on Google Analytics, paste the GA4 Measurement ID (G-…) into `analytics: { ga4Id: '' }` in `assets/js/config.js`.
+  - A banner then asks each visitor. Analytics load only after "Allow analytics", and visitors with Global Privacy Control are treated as "Decline".
+  - The site's security header already allows Google Analytics.
+  - If you switch to a different analytics tool, update consent.js and the "Cookies and analytics" section of the policy.
+- The contact form has a "Privacy & your data" topic. Links like `contact.html?topic=privacy` preselect it. Data requests are promised a reply within 45 days.

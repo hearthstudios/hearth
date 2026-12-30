@@ -43,6 +43,7 @@
 
 # ---- Clean URLs ----
 /contact                       /contact.html                    200
+/privacy                       /privacy.html                    200
 /field-day                     /field-day.html                  200
 /circle                        /the-circle.html                 200
 /join                          /join.html                       200

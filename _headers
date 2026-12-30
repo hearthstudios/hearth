@@ -36,10 +36,10 @@
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: form-action 'self' https://docs.google.com; connect-src 'self' https://docs.google.com https://cdn.jsdelivr.net https://ogxnqfensgdfjqaronsi.supabase.co wss://ogxnqfensgdfjqaronsi.supabase.co
+  Content-Security-Policy: form-action 'self' https://docs.google.com; connect-src 'self' https://docs.google.com https://cdn.jsdelivr.net https://ogxnqfensgdfjqaronsi.supabase.co wss://ogxnqfensgdfjqaronsi.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com
 
 /
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: form-action 'self' https://docs.google.com; connect-src 'self' https://docs.google.com https://cdn.jsdelivr.net https://ogxnqfensgdfjqaronsi.supabase.co wss://ogxnqfensgdfjqaronsi.supabase.co
+  Content-Security-Policy: form-action 'self' https://docs.google.com; connect-src 'self' https://docs.google.com https://cdn.jsdelivr.net https://ogxnqfensgdfjqaronsi.supabase.co wss://ogxnqfensgdfjqaronsi.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com

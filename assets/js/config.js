@@ -5,6 +5,11 @@
   netlify/functions/airtable.js and mailerlite.js.
 */
 window.HEARTH_CONFIG = {
+  // Analytics: paste your Google Analytics 4 Measurement ID (looks like G-XXXXXXXXXX).
+  // While it's empty, no analytics load and no cookie banner shows. Once set, analytics load
+  // only for visitors who choose "Allow analytics" (assets/js/consent.js).
+  analytics: { ga4Id: '' },
+
   // The Glow signup → MailerLite (netlify/functions/mailerlite.js)
   glowEndpoint: '/.netlify/functions/mailerlite',
 
