@@ -496,14 +496,15 @@
         if (yes(d.glow_opt_in)) {
           postJSON(CFG.glowEndpoint, { email: d.email, utm_medium: 'spoken_sung_call', utm_campaign: 'spoken_and_sung' }).catch(function () {});
         }
-        if (yes(d.circle_opt_in)) {
+        if (yes(d.circle_opt_in) && yes(d.circle_age)) {
           var kinds = list(d.performance_type), craft = [];
           if (kinds.some(function (k) { return /singer|rapper|band/i.test(k); })) craft.push('Music Artist');
           if (kinds.some(function (k) { return /poet|spoken/i.test(k); })) craft.push('Writer');
           circleInvite('spoken_sung', d.email, {
             full_name: d.name || d.artist_name, city: d.city, state: d.state,
             craft: craft.length ? craft : ['Other'],
-            portfolio_url: d.live_video, social_url: d.instagram && /^https?:/i.test(d.instagram) ? d.instagram : null
+            portfolio_url: d.live_video, social_url: d.instagram && /^https?:/i.test(d.instagram) ? d.instagram : null,
+            age_confirmed: true
           });
         }
         return r;
@@ -527,7 +528,7 @@
         if (yes(d.glow_opt_in)) {
           postJSON(CFG.glowEndpoint, { email: d.email, utm_medium: 'crew_call', utm_campaign: 'creative_all_call' }).catch(function () {});
         }
-        if (yes(d.circle_opt_in)) {
+        if (yes(d.circle_opt_in) && yes(d.circle_age)) {
           var CRAFT = { 'Director': 'Director', 'Director of Photography (DP/Cinematographer)': 'Cinematographer', 'Camera Operator': 'Cinematographer',
             'Producer': 'Producer', 'Screenwriter': 'Writer', 'Editor': 'Editor', 'Sound Designer': 'Sound', 'Boom Operator': 'Sound', 'Composer': 'Composer' };
           var craft = [];
@@ -539,7 +540,8 @@
             skill_level: LEVEL[d.experience] || null, day_rate: isNaN(rate) ? null : rate, flexible_rate: yes(d.rate_flexible),
             availability: d.availability === 'Unavailable right now' ? 'Unavailable' : d.availability,
             union_status: d.union_status === 'Union member' ? 'I am a union member' : d.union_status === 'Not a union member' ? 'I am not a union member' : null,
-            portfolio_url: d.portfolio, social_url: d.social && /^https?:/i.test(d.social) ? d.social : null
+            portfolio_url: d.portfolio, social_url: d.social && /^https?:/i.test(d.social) ? d.social : null,
+            age_confirmed: true
           });
         }
         return r;
@@ -588,7 +590,7 @@
     Stepper(joinForm, function (data) {
       var client = supa();
       if (!client) { console.warn('[HEARTH] Supabase not configured — join form is in preview mode.'); return Promise.resolve(); }
-      return client.auth.signUp({ email: data.email, password: data.password, options: { data: { full_name: data.display_name } } })
+      return client.auth.signUp({ email: data.email, password: data.password, options: { data: { full_name: data.display_name, age_confirmed: yes(data.age_confirmed) } } })
         .then(function (res) {
           if (res.error) throw new Error(res.error.message);
           var session = res.data && res.data.session;
@@ -606,6 +608,7 @@
             craft: list(data.roles).filter(function (r) { return r !== 'Other'; }).concat(data.roles_other ? [String(data.roles_other).trim()] : []),
             portfolio_url: data.portfolio_url || null,
             social_url: data.social_url || null,
+            age_confirmed_at: yes(data.age_confirmed) ? new Date().toISOString() : null,
             updated_at: new Date().toISOString()
             // status is set by Supabase: approved when the profile passes the Circle rule
           }).select('status').maybeSingle().then(function (r) {
