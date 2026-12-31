@@ -21,6 +21,20 @@
   function $$(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  /* Circle rule (mirrors private.circle_missing in Supabase): a working portfolio link plus a
+     separate social link on a known platform. The database applies the same check on save. */
+  var SOCIAL_HOSTS = /(^|\.)(instagram\.com|tiktok\.com|youtube\.com|youtu\.be|linkedin\.com|x\.com|twitter\.com|facebook\.com|fb\.com|threads\.net|threads\.com|soundcloud\.com|vimeo\.com|bsky\.app|twitch\.tv|snapchat\.com|pinterest\.com|linktr\.ee|behance\.net)$/;
+  function bare(u) { return String(u || '').trim().replace(/^https?:\/\//i, ''); }
+  function hostOf(u) { return bare(u).replace(/^www\./i, '').split('/')[0].split('?')[0].toLowerCase(); }
+  function linkOk(u) { var s = bare(u); return !!s && s.indexOf(' ') < 0 && (/^@[A-Za-z0-9._]{2,}$/.test(s) || /[A-Za-z0-9-]\.[A-Za-z]{2,}/.test(s)); }
+  function socialOk(u) { return linkOk(u) && bare(u).charAt(0) !== '@' && SOCIAL_HOSTS.test(hostOf(u)); }
+  function sameLink(a, b) { var n = function (x) { return bare(x).replace(/^www\./i, '').replace(/\/+$/, '').toLowerCase(); }; return n(a) === n(b); }
+  function linksMissing(p) {
+    var m = [];
+    if (!linkOk(p.portfolio_url)) m.push('a portfolio link');
+    if (!socialOk(p.social_url)) m.push('a social link');
+    return m;
+  }
   function initials(n) { return (n || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
   function first(n) { return (n || '').trim().split(/\s+/)[0] || ''; }
   function skillShort(s) { return (s || '').split(/\s+[—–-]\s+/)[0]; }
@@ -113,7 +127,9 @@
     $('[data-profile-line]').textContent = [crafts(p)[0], p.location].filter(Boolean).join(' · ') || 'Finish your profile';
     var pct = completeness(p);
     $('[data-complete-bar]').style.width = pct + '%';
+    var needLinks = linksMissing(p);
     $('[data-complete-note]').textContent = st === 'rejected' ? 'Update your profile, or send us a message at buildyourhearth.studio/contact.html.' :
+      needLinks.length ? 'Add ' + needLinks.join(' and ') + ' to your profile. Every Circle profile needs both to be in the directory.' :
       pct >= 100 ? 'Your profile is complete.' : 'Your profile is ' + pct + '% complete. Add more so people can find you.';
     // requests
     var box = $('[data-home-requests]');
@@ -244,15 +260,28 @@
     if (form.querySelector('input[name="craft"][value="Other"]:checked') && !form.craft_other.value.trim()) { err.textContent = 'Tell us what your craft is.'; form.craft_other.focus(); return; }
     if (!d.craft.length) { err.textContent = 'Pick at least one craft.'; form.querySelector('input[name="craft"]').focus(); return; }
     ['portfolio_url', 'social_url'].forEach(function (k) { if (d[k] && !/^https?:\/\//i.test(d[k])) { d[k] = 'https://' + d[k]; form[k].value = d[k]; } });
-    if ((d.portfolio_url && !safeUrl(d.portfolio_url)) || (d.social_url && !safeUrl(d.social_url))) { err.textContent = 'Links need to start with https://'; return; }
+    if (!linkOk(d.portfolio_url)) { err.textContent = 'Add a link to your work: your website, reel, IMDb, Spotify, Google Drive folder or similar.'; form.portfolio_url.focus(); return; }
+    if (!d.social_url || bare(d.social_url).charAt(0) === '@') { err.textContent = 'Add the full link to one social profile, like https://instagram.com/yourname.'; form.social_url.focus(); return; }
+    if (!socialOk(d.social_url)) { err.textContent = 'Your social link needs to be a profile on Instagram, TikTok, YouTube, LinkedIn, X, Facebook, Threads, SoundCloud, Vimeo or a similar platform.'; form.social_url.focus(); return; }
+    if (sameLink(d.portfolio_url, d.social_url)) { err.textContent = 'Use two different links: one for your work and one for your social profile.'; form.social_url.focus(); return; }
     var btn = this; btn.disabled = true; btn.textContent = 'Saving…';
-    d.status = 'pending'; d.updated_at = new Date().toISOString();
-    sb.from('profiles').upsert(d).then(function (r) {
+    // Status is set by the database (members can't set it). It re-checks the profile on every save.
+    d.updated_at = new Date().toISOString();
+    sb.from('profiles').upsert(d).select('status').maybeSingle().then(function (r) {
       btn.disabled = false; btn.textContent = 'Save profile';
       if (r.error) { console.error(r.error); err.textContent = 'That didn’t save. Try again in a moment, or reach us through buildyourhearth.studio/contact.html.'; return; }
-      S.profile = Object.assign({}, S.profile || {}, d); S.dirty = false; headerPill();
-      $('[data-save-status]').textContent = 'Saved · in review';
-      toast('Saved. Your profile is with our team for review.');
+      var st = (r.data && r.data.status) || 'pending';
+      S.profile = Object.assign({}, S.profile || {}, d, { status: st }); S.dirty = false; headerPill();
+      if (st === 'approved') {
+        $('[data-save-status]').textContent = 'Saved · live in the directory';
+        toast('Saved. You’re live in the Circle directory.');
+      } else if (st === 'rejected') {
+        $('[data-save-status]').textContent = 'Saved · with our team';
+        toast('Saved. Your profile is with our team.');
+      } else {
+        $('[data-save-status]').textContent = 'Saved · in review';
+        toast('Saved. Your profile is with our team for review.');
+      }
       loadDirectory().then(refreshAll);
     });
   });
