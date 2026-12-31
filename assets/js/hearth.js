@@ -253,6 +253,25 @@
   });
 
   /* ---------------- multi-step forms ---------------- */
+  /* Circle rule (same check as assets/js/circle.js and private.circle_missing in Supabase):
+     a working portfolio link plus a separate social link on a known platform. */
+  var CIRCLE_SOCIAL = /(^|\.)(instagram\.com|tiktok\.com|youtube\.com|youtu\.be|linkedin\.com|x\.com|twitter\.com|facebook\.com|fb\.com|threads\.net|threads\.com|soundcloud\.com|vimeo\.com|bsky\.app|twitch\.tv|snapchat\.com|pinterest\.com|linktr\.ee|behance\.net)$/;
+  function cBare(u) { return String(u || '').trim().replace(/^https?:\/\//i, ''); }
+  function cHost(u) { return cBare(u).replace(/^www\./i, '').split('/')[0].split('?')[0].toLowerCase(); }
+  function cLinkOk(u) { var s = cBare(u); return !!s && s.indexOf(' ') < 0 && (/^@[A-Za-z0-9._]{2,}$/.test(s) || /[A-Za-z0-9-]\.[A-Za-z]{2,}/.test(s)); }
+  function cSocialOk(u) { return cLinkOk(u) && cBare(u).charAt(0) !== '@' && CIRCLE_SOCIAL.test(cHost(u)); }
+  function cSame(a, b) { var n = function (x) { return cBare(x).replace(/^www\./i, '').replace(/\/+$/, '').toLowerCase(); }; return n(a) === n(b); }
+  // returns { el, msg } for the first problem, or null
+  function circleLinkProblem(scope) {
+    var p = scope.querySelector('[name="portfolio_url"]'), s = scope.querySelector('[name="social_url"]');
+    if (!p || !s) return null;
+    if (!cLinkOk(p.value)) return { el: p, msg: 'Add a link to your work: your website, reel, IMDb, Spotify, Google Drive folder or similar.' };
+    if (!s.value.trim() || cBare(s.value).charAt(0) === '@') return { el: s, msg: 'Add the full link to one social profile, like https://instagram.com/yourname.' };
+    if (!cSocialOk(s.value)) return { el: s, msg: 'Your social link needs to be a profile on Instagram, TikTok, YouTube, LinkedIn, X, Facebook, Threads, SoundCloud, Vimeo or a similar platform.' };
+    if (cSame(p.value, s.value)) return { el: s, msg: 'Use two different links: one for your work and one for your social profile.' };
+    return null;
+  }
+
   function Stepper(form, onSubmit) {
     var steps = Array.prototype.slice.call(form.querySelectorAll('.step'));
     var formSteps = steps.filter(function (s) { return !s.hasAttribute('data-done'); });
@@ -299,6 +318,11 @@
           : firstBad.type === 'url' ? 'Check the link in “' + name + '”. It should look like https://yoursite.com.'
           : firstBad.type === 'email' && firstBad.value ? 'Enter a valid email address.'
           : name ? 'Please complete “' + name.charAt(0) + name.slice(1).toLowerCase() + '”.' : 'Please fill in the required fields.';
+      }
+      var links = formSteps[i].querySelector('[data-circle-links]');
+      if (ok && links) {
+        var bad = circleLinkProblem(links);
+        if (bad) { ok = false; msg = bad.msg; firstBad = bad.el; }
       }
       stepErr().textContent = msg;
       if (firstBad) firstBad.focus();
@@ -581,9 +605,16 @@
             location: [String(data.city || '').trim(), data.state].filter(Boolean).join(', ') || null,
             craft: list(data.roles).filter(function (r) { return r !== 'Other'; }).concat(data.roles_other ? [String(data.roles_other).trim()] : []),
             portfolio_url: data.portfolio_url || null,
-            status: 'pending',
+            social_url: data.social_url || null,
             updated_at: new Date().toISOString()
-          }).then(function (r) { if (r.error) throw new Error(r.error.message); window.HEARTH_applyMember({ id: user.id, name: data.display_name, email: user.email }); });
+            // status is set by Supabase: approved when the profile passes the Circle rule
+          }).select('status').maybeSingle().then(function (r) {
+            if (r.error) throw new Error(r.error.message);
+            window.HEARTH_applyMember({ id: user.id, name: data.display_name, email: user.email });
+            if (note) note.textContent = (r.data && r.data.status === 'approved')
+              ? 'Your profile is live in the Circle directory. The room is open.'
+              : 'Your profile is saved. Open your profile in the Circle to add anything that’s missing, and you’ll be listed as soon as you save.';
+          });
         });
     });
     var enter = document.querySelector('[data-circle-app]');
