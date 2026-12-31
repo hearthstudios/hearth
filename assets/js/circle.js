@@ -154,7 +154,7 @@
       : (port ? '<a class="hbtn line" style="display:inline-flex;align-items:center" href="' + esc(port) + '" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>' : '');
     var label = hidden ? 'Member in review' : (p.full_name || 'HEARTH member');
     return '<div class="req-row"><span class="av sm" aria-hidden="true">' + esc(hidden ? '·' : initials(p.full_name)) + '</span><div class="stack gap-8"><button type="button" class="name-btn name" data-view-profile="' + esc(otherId) + '">' + esc(label) + '</button>' +
-      (meta ? '<span class="tag-live">' + esc(meta.toUpperCase()) + '</span>' : (hidden ? '<span style="font-size:14px;color:var(--room-muted)">Their profile isn’t visible until HEARTH approves it.</span>' : '')) + '</div><div class="actions">' + actions + '</div></div>';
+      (meta ? '<span class="tag-live">' + esc(meta.toUpperCase()) + '</span>' : (hidden ? '<span style="font-size:14px;color:var(--room-muted)">Their profile isn’t visible until it’s listed in the directory.</span>' : '')) + '</div><div class="actions">' + actions + '</div></div>';
   }
 
   /* ---------- render: directory ---------- */
@@ -343,7 +343,7 @@
     var body = dlg.querySelector('[data-dlg-body]');
     if (p.hidden) {
       body.innerHTML = '<div class="who"><span class="av" aria-hidden="true">·</span><div class="stack gap-8"><h2 class="dlg-name" id="dlg-title">Member in review</h2></div></div>' +
-        '<p class="body-lg" style="color:var(--room-text-2)">This member’s profile hasn’t been approved yet, so their details aren’t visible. You’ll see their name and work here once HEARTH approves it.</p>' +
+        '<p class="body-lg" style="color:var(--room-text-2)">This member’s profile isn’t in the directory yet, so their details aren’t visible. You’ll see their name and work here once it’s listed.</p>' +
         '<div class="dlg-actions">' + connectButton({ id: id }) + '</div>';
     } else {
       var port = safeUrl(p.portfolio_url), soc = safeUrl(p.social_url);
@@ -418,7 +418,7 @@
     var t = $('[data-recovery-title]'), n = $('[data-recovery-note]'), b = rcf.querySelector('button[type=submit]');
     if (S.inviting) {
       if (t) t.innerHTML = 'Welcome to the <em>Circle</em><span class="dot">.</span>';
-      if (n) n.textContent = 'Set a password to finish joining. Your profile is already started, and our team reviews it before it shows in the directory.';
+      if (n) n.textContent = 'Set a password to finish joining. Your profile is already started. Add your portfolio link and social link if they’re missing, and you’re listed in the directory as soon as you save.';
       if (b) b.textContent = 'Set password and enter';
     }
   }
