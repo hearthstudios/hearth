@@ -60,6 +60,8 @@ exports.handler = async function (event) {
   if (!source) return reply(400, { error: 'Unknown source' });
 
   const p = b.profile || {};
+  // The Circle is 18+: no invite unless the person ticked "I'm 18 or older" on the form
+  if (p.age_confirmed !== true) return reply(200, { ok: true, invited: false, reason: 'age_not_confirmed' });
   const fullName = str(p.full_name, 120);
   // New-style secret keys (sb_secret_…) go in the apikey header only; a legacy service_role JWT (eyJ…) also needs Authorization.
   const auth = { apikey: KEY, 'Content-Type': 'application/json' };
@@ -106,6 +108,7 @@ exports.handler = async function (event) {
     portfolio_url: url(p.portfolio_url),
     social_url: url(p.social_url),
     union_status: str(p.union_status, 60),
+    age_confirmed_at: new Date().toISOString(),
     status: 'pending',
     updated_at: new Date().toISOString()
   };

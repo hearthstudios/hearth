@@ -76,6 +76,7 @@
 <p style="margin:-12px 0 0;font-size:15px">Your account is created when you finish the last step.</p>
 <div class="field"><label for="j-email">Email</label><input class="input" id="j-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="j-pass">Password</label><input class="input" id="j-pass" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="j-pass-hint"><span id="j-pass-hint" style="font-size:13px;color:var(--room-muted)">At least 8 characters.</span></div>
+<label class="check"><input type="checkbox" name="age_confirmed" value="yes" required><span>I’m 18 or older. The Circle is for adults only. *</span></label>
 <p class="form-error" role="alert"></p>
 <div class="step-nav"><a class="text-btn" href="collab-hub.html" data-signin>Already a member? Sign in</a><button class="btn btn-dark" type="button" data-next>Continue</button></div>
 </div>
@@ -93,7 +94,7 @@
 <div class="step" data-name="Your goals" hidden>
 <h3>What brings you in?</h3>
 <fieldset><legend>Pick any</legend><div class="chips"><label class="chip"><input type="checkbox" name="goals" value="Find collaborators"><span>Find collaborators</span></label><label class="chip"><input type="checkbox" name="goals" value="Crew calls &amp; gigs"><span>Crew calls &amp; gigs</span></label><label class="chip"><input type="checkbox" name="goals" value="TV Club"><span>TV Club</span></label><label class="chip"><input type="checkbox" name="goals" value="Events"><span>Events</span></label><label class="chip"><input type="checkbox" name="goals" value="Share my work in The Glow"><span>Share my work in The Glow</span></label><label class="chip"><input type="checkbox" name="goals" value="Series Builder"><span>Series Builder</span></label><label class="chip"><input type="checkbox" name="goals" value="Templates &amp; resources"><span>Templates &amp; resources</span></label></div></fieldset>
-<p style="margin:0;font-size:15px;line-height:1.6">With your name, city, craft, portfolio link and social link in, you’re listed in the directory as soon as you join. Our team still looks over every new profile.</p>
+<p style="margin:0;font-size:15px;line-height:1.6">With your name, city, craft, portfolio link and social link in, and the 18+ box ticked, you’re listed in the directory as soon as you join. Our team still looks over every new profile.</p>
 <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="form-error" role="alert"></p>
 <div class="step-nav"><button class="text-btn" type="button" data-back>← Back</button><button class="btn btn-dark" type="submit">Enter the Circle</button></div>
@@ -114,6 +115,6 @@
 <script src="assets/js/config.js?v=62e45d16"></script>
 <script src="assets/js/consent.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/hearth.js?v=f491b68b"></script>
+<script src="assets/js/hearth.js?v=495e3417"></script>
 </body>
 </html>

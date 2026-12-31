@@ -130,6 +130,7 @@
     var needLinks = linksMissing(p);
     $('[data-complete-note]').textContent = st === 'rejected' ? 'Update your profile, or send us a message at buildyourhearth.studio/contact.html.' :
       needLinks.length ? 'Add ' + needLinks.join(' and ') + ' to your profile. Every Circle profile needs both to be in the directory.' :
+      !p.age_confirmed_at ? 'Open your profile, tick the box to confirm you’re 18 or older, and save. Every Circle member needs to.' :
       pct >= 100 ? 'Your profile is complete.' : 'Your profile is ' + pct + '% complete. Add more so people can find you.';
     // requests
     var box = $('[data-home-requests]');
@@ -228,6 +229,11 @@
     form.social_url.value = p.social_url || '';
     $$('input[name="union_status"]', form).forEach(function (i) { i.checked = i.value === p.union_status; });
     form.union_name.value = p.union_name || '';
+    var ageRow = form.querySelector('[data-age-row]');
+    if (ageRow) {
+      ageRow.hidden = !!p.age_confirmed_at;
+      form.age_confirmed.checked = !p.age_confirmed_at && !!(S.user && S.user.user_metadata && S.user.user_metadata.age_confirmed);
+    }
     if (window.HEARTH_syncReveals) window.HEARTH_syncReveals(form);
     S.dirty = false;
     renderPreview();
@@ -264,6 +270,11 @@
     if (!d.social_url || bare(d.social_url).charAt(0) === '@') { err.textContent = 'Add the full link to one social profile, like https://instagram.com/yourname.'; form.social_url.focus(); return; }
     if (!socialOk(d.social_url)) { err.textContent = 'Your social link needs to be a profile on Instagram, TikTok, YouTube, LinkedIn, X, Facebook, Threads, SoundCloud, Vimeo or a similar platform.'; form.social_url.focus(); return; }
     if (sameLink(d.portfolio_url, d.social_url)) { err.textContent = 'Use two different links: one for your work and one for your social profile.'; form.social_url.focus(); return; }
+    var ageRow = form.querySelector('[data-age-row]');
+    if (ageRow && !ageRow.hidden) {
+      if (!form.age_confirmed.checked) { err.textContent = 'Tick the box to confirm you’re 18 or older. The Circle is for adults only.'; form.age_confirmed.focus(); return; }
+      d.age_confirmed_at = new Date().toISOString(); // the database stamps its own time and keeps the first one
+    }
     var btn = this; btn.disabled = true; btn.textContent = 'Saving…';
     // Status is set by the database (members can't set it). It re-checks the profile on every save.
     d.updated_at = new Date().toISOString();
@@ -272,6 +283,7 @@
       if (r.error) { console.error(r.error); err.textContent = 'That didn’t save. Try again in a moment, or reach us through buildyourhearth.studio/contact.html.'; return; }
       var st = (r.data && r.data.status) || 'pending';
       S.profile = Object.assign({}, S.profile || {}, d, { status: st }); S.dirty = false; headerPill();
+      if (S.profile.age_confirmed_at && ageRow) ageRow.hidden = true;
       if (st === 'approved') {
         $('[data-save-status]').textContent = 'Saved · live in the directory';
         toast('Saved. You’re live in the Circle directory.');
