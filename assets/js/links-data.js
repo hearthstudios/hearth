@@ -14,20 +14,14 @@
 window.HEARTH_LINKS = {
   trailer: '',
 
-  issue: 'From The Glow · Issue 12',
+  issue: 'From The Glow · Issue 13',
 
   opportunities: [
     {
-      title: 'Michael Collyer Memorial Fellowship',
-      detail: '$10,000 and mentorship for emerging screenwriters with a feature script.',
-      deadline: '2027-01-08',
-      url: 'https://writersguildinitiative.org/michael-collyer-fellowship'
-    },
-    {
-      title: 'Tribeca Untold Stories',
-      detail: 'Feature funding for underrepresented filmmakers. Free to apply.',
-      deadline: '2027-01-18',
-      url: 'https://tribecafilm.com/attuntoldstories'
+      title: 'Black Film Project Fellowship',
+      detail: 'A Harvard fellowship for filmmakers working on narrative or documentary projects about Black history and culture. No application fee.',
+      deadline: '2027-02-25',
+      url: 'https://hutchinscenter.fas.harvard.edu/black-film-project'
     }
   ]
 };
