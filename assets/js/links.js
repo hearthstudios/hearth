@@ -17,7 +17,7 @@
     btn.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
-      f.title = 'Time Lock trailer';
+      f.title = 'Time Lock';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       slot.querySelector('.frame').replaceChildren(f);

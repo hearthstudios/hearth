@@ -142,7 +142,7 @@
   var hero = document.querySelector('[data-video-hero]');
   if (hero) {
     var vid = hero.querySelector('[data-loop]');
-    var btn = hero.querySelector('.pause-btn');
+    var btn = hero.querySelector('.pause-btn:not(.sound-btn)');
     var saveData = navigator.connection && navigator.connection.saveData;
     var userPaused = false;
     function setPaused(p) {
@@ -151,7 +151,7 @@
       btn.setAttribute('aria-label', p ? 'Play background video' : 'Pause background video');
     }
     function tryPlay() {
-      if (!vid || userPaused) return;
+      if (!vid || userPaused || hero.classList.contains('yt-on')) return;
       vid.muted = true; vid.defaultMuted = true;
       var pr = vid.play();
       if (pr && pr.then) pr.then(function () { setPaused(false); }).catch(function () { setPaused(true); });
@@ -175,6 +175,7 @@
         ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, kick, { passive: true }); });
       }
       if (btn) btn.addEventListener('click', function () {
+        if (hero.__yt && hero.__yt.on) { hero.__yt.toggle(); return; }
         if (vid.paused) { userPaused = false; tryPlay(); } else { userPaused = true; vid.pause(); setPaused(true); }
       });
       if ('IntersectionObserver' in window) {
@@ -183,6 +184,63 @@
         }, { threshold: 0.1 }).observe(hero);
       }
       document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+    }
+
+    /* Time Lock trailer from YouTube: plays muted on a loop over the self-hosted clip, which stays as
+       the fallback (reduced motion, data saver, YouTube blocked or slow). Privacy-enhanced mode. */
+    var ytBox = hero.querySelector('[data-yt-hero]');
+    var soundBtn = hero.querySelector('.sound-btn');
+    if (ytBox && !reduceMotion && !saveData) {
+      var ytId = ytBox.getAttribute('data-yt-hero');
+      var ctl = hero.__yt = { on: false, player: null, paused: false };
+      ctl.toggle = function () {
+        if (!ctl.player) return;
+        if (ctl.paused) { ctl.player.playVideo(); ctl.paused = false; userPaused = false; }
+        else { ctl.player.pauseVideo(); ctl.paused = true; userPaused = true; }
+        setPaused(ctl.paused);
+      };
+      var makePlayer = function () {
+        ctl.player = new window.YT.Player(ytBox.querySelector('[data-yt-slot]'), {
+          host: 'https://www.youtube-nocookie.com',
+          videoId: ytId,
+          playerVars: { autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: ytId, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3, fs: 0 },
+          events: {
+            onReady: function (e) { e.target.mute(); e.target.playVideo(); },
+            onStateChange: function (e) {
+              if (e.data === 1 && !ctl.on) {
+                ctl.on = true; hero.classList.add('yt-on');
+                if (vid) vid.pause();
+                if (soundBtn) soundBtn.hidden = false;
+                setPaused(false);
+              }
+              if (e.data === 0) { e.target.seekTo(0); e.target.playVideo(); }
+            },
+            onError: function () { ctl.on = false; hero.classList.remove('yt-on'); ytBox.remove(); if (soundBtn) soundBtn.hidden = true; tryPlay(); }
+          }
+        });
+        var f = ctl.player.getIframe && ctl.player.getIframe();
+        if (f) { f.setAttribute('tabindex', '-1'); f.setAttribute('title', 'Time Lock trailer'); }
+      };
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () { if (prev) prev(); makePlayer(); };
+      if (window.YT && window.YT.Player) makePlayer();
+      else { var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; tag.async = true; document.head.appendChild(tag); }
+      if (soundBtn) soundBtn.addEventListener('click', function () {
+        if (!ctl.player) return;
+        var on = soundBtn.getAttribute('aria-pressed') !== 'true';
+        if (on) { ctl.player.unMute(); ctl.player.setVolume(80); if (ctl.paused) ctl.toggle(); }
+        else ctl.player.mute();
+        soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        soundBtn.setAttribute('aria-label', on ? 'Turn trailer sound off' : 'Turn trailer sound on');
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!ctl.on || !ctl.player || ctl.paused) return;
+            if (e.isIntersecting) ctl.player.playVideo(); else ctl.player.pauseVideo();
+          });
+        }, { threshold: 0.1 }).observe(hero);
+      }
     }
   }
 

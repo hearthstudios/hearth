@@ -259,3 +259,12 @@ The link in the email opens `collab-hub.html?invite=1`, which shows "Welcome to 
   - The site's security header already allows Google Analytics.
   - If you switch to a different analytics tool, update consent.js and the "Cookies and analytics" section of the policy.
 - The contact form has a "Privacy & your data" topic. Links like `contact.html?topic=privacy` preselect it. Data requests are promised a reply within 45 days.
+
+## Time Lock is live · January 1, 2027
+
+- **Homepage:** the hero now plays the Time Lock trailer from YouTube (`PChoT21A5s4`). It's muted and looping, in YouTube's privacy-enhanced mode, with sound and pause buttons. "→ Watch the full film" opens https://youtu.be/dCcORwcS5DQ.
+  - The self-hosted clip stays underneath as the fallback for visitors with reduced motion or data saver on, or where YouTube can't load.
+  - To change the trailer, edit `data-yt-hero="…"` in index.html.
+- **Link in bio:** the full film plays in the player at the top (`trailer:` in `assets/js/links-data.js`).
+- **Media and Programs:** "Premieres January 1, 2027" now reads "Now streaming", linking to the film.
+- **Privacy policy:** updated to mention the homepage trailer.

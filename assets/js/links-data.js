@@ -12,7 +12,7 @@
    - When every opportunity has expired, the section shows a "Get them weekly in The Glow" button instead.
 */
 window.HEARTH_LINKS = {
-  trailer: '',
+  trailer: 'https://youtu.be/dCcORwcS5DQ',
 
   issue: 'From The Glow · Issue 13',
 
